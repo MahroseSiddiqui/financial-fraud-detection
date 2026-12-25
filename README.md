@@ -1,181 +1,201 @@
 
 # 💳 Financial Fraud Detection
 
-An educational machine learning project that explores credit card transaction fraud detection using Python and Scikit-learn. The project includes data analysis, model training, evaluation, and an interactive Streamlit dashboard for transaction predictions.
+An educational machine learning project that uses Python to identify potentially fraudulent credit card transactions through data analysis, machine learning and an interactive Streamlit dashboard.
 
-![Python](https://img.shields.io/badge/Python-3.14-blue?logo=python)
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
-![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-red?logo=streamlit)
-![Pandas](https://img.shields.io/badge/Data-Pandas-150458?logo=pandas)
-![Status](https://img.shields.io/badge/Status-Completed-success)
+This project demonstrates an end-to-end machine learning workflow, including data preprocessing, exploratory data analysis, model training, evaluation and prediction.
+
+**Project Type:** Machine Learning | Data Analytics | Financial Technology
 
 ---
 
 ## 📌 Project Overview
 
-Credit card fraud detection is an important application of machine learning in financial services.
+Credit card fraud is a major challenge in the financial services industry. Detecting fraudulent transactions is difficult because fraudulent transactions represent a very small proportion of all transactions.
 
-This project demonstrates how machine learning techniques can be applied to an anonymised credit card transaction dataset to identify patterns associated with potentially fraudulent transactions.
+The aim of this project is to develop a machine learning model that can identify potentially fraudulent transactions while balancing fraud detection and false alarms.
 
-The project covers the complete machine learning workflow, including:
+The project uses an anonymised historical credit card transaction dataset and compares machine learning approaches before selecting a model based on validation performance.
 
-- Data loading and preprocessing
-- Exploratory Data Analysis (EDA)
-- Handling class imbalance
-- Machine learning model training
-- Model evaluation
-- Transaction-level predictions
-- Interactive dashboard development
-
-The application allows users to analyse individual transactions and upload CSV files containing multiple transactions for batch predictions.
+---
 
 ## 🎯 Project Objectives
 
-- Explore patterns in legitimate and fraudulent transactions.
-- Understand the challenges of highly imbalanced datasets.
-- Build and compare machine learning classification models.
-- Evaluate model performance using appropriate classification metrics.
-- Develop an interactive dashboard for demonstrating predictions.
-- Understand how machine learning can support financial transaction risk analysis.
+- Explore and understand an imbalanced financial transaction dataset.
+- Perform exploratory data analysis (EDA).
+- Prepare data for machine learning.
+- Train and compare classification models.
+- Evaluate model performance using appropriate metrics.
+- Develop an interactive Streamlit dashboard.
+- Support individual and batch transaction predictions.
 
-## 📊 Dataset
+---
 
-This project uses the Credit Card Fraud Detection dataset available on Kaggle.
+## 📂 Dataset
 
-**Dataset source:**
+**Dataset:** Credit Card Fraud Detection
 
-[Credit Card Fraud Detection – Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+**Source:** [Kaggle – Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
 
-Dataset characteristics:
+The dataset contains:
 
-| Attribute | Description |
+- 284,807 transactions.
+- 492 fraudulent transactions.
+- 30 input features.
+- One target variable (`Class`).
+
+### Dataset Features
+
+| Feature | Description |
 |---|---|
-| Total transactions | 284,807 |
-| Legitimate transactions | 284,315 |
-| Fraudulent transactions | 492 |
-| Features | 30 input features |
-| Target variable | Class |
+| Time | Seconds elapsed between a transaction and the first transaction in the dataset |
+| V1–V28 | Anonymised numerical features |
+| Amount | Transaction amount |
+| Class | Target variable: 0 = Legitimate, 1 = Fraud |
 
-The dataset contains the following columns:
+The dataset is highly imbalanced, making precision, recall and Precision-Recall AUC particularly important evaluation metrics.
 
-- `Time`: Seconds elapsed between each transaction and the first transaction.
-- `V1`–`V28`: Anonymised features obtained through PCA transformation.
-- `Amount`: Transaction amount.
-- `Class`: Target variable (0 = legitimate, 1 = fraudulent).
+**Note:** The original dataset is not included in this GitHub repository. Download it from Kaggle and place `creditcard.csv` inside `data/raw/`.
 
-**Note:** The dataset is highly imbalanced, with fraudulent transactions representing a very small proportion of the total records.
-
-The original dataset is not included in this repository. Users must download it separately from Kaggle.
+---
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| Pandas | Data manipulation |
-| NumPy | Numerical computing |
-| Scikit-learn | Machine learning |
-| Matplotlib | Data visualisation |
-| Seaborn | Statistical visualisation |
-| Joblib | Model persistence |
-| Streamlit | Interactive dashboard |
-| Git & GitHub | Version control |
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Streamlit
+- Joblib
+- Git and GitHub
+
+---
 
 ## 🤖 Machine Learning Approach
 
-The project explores two classification algorithms:
+The project follows an end-to-end machine learning workflow.
 
-### 1. Logistic Regression
+### 1. Data Loading
+- Loaded the historical credit card transaction dataset.
+- Examined dataset dimensions, data types and missing values.
 
-Used as a baseline classification model to establish an initial performance benchmark.
+### 2. Exploratory Data Analysis
+- Analysed transaction distributions.
+- Investigated class imbalance.
+- Explored transaction amounts and numerical features.
+- Generated visualisations to understand the dataset.
 
-### 2. Random Forest
+### 3. Data Preprocessing
+- Prepared input features and target labels.
+- Used stratified training, validation and test splits.
+- Applied preprocessing through a machine learning pipeline.
+- Addressed class imbalance using class weights.
 
-An ensemble learning algorithm used to identify patterns in transaction features and classify potentially fraudulent transactions.
+### 4. Model Training
+The following classification algorithms were used:
 
-### Model Development Workflow
+- Logistic Regression
+- Random Forest Classifier
 
-1. Load the historical transaction dataset.
-2. Explore the dataset and examine class distribution.
-3. Preprocess the input features.
-4. Address class imbalance using class weights.
-5. Train Logistic Regression and Random Forest models.
-6. Compare model performance using validation data.
-7. Select a model based on average precision.
-8. Select a classification threshold using the validation F2-score.
-9. Evaluate the selected model on held-out test data.
-10. Save the trained pipeline for application use.
+The models were compared using validation Average Precision (PR-AUC).
 
-The decision threshold is selected using validation data rather than relying exclusively on the default classification threshold of 0.5.
+### 5. Model Evaluation
+- Selected the model using validation performance.
+- Chose a decision threshold using the validation F2-score.
+- Evaluated the selected model on a held-out test dataset.
 
-## 📈 Model Evaluation
+### 6. Prediction
+- Saved the trained pipeline using Joblib.
+- Implemented individual transaction prediction.
+- Implemented batch CSV transaction prediction.
 
-Model performance is assessed using classification metrics suitable for imbalanced datasets.
+---
 
-The evaluation includes:
+## 📊 Model Evaluation
 
-- Precision
-- Recall
-- F1-score
-- F2-score
-- Confusion Matrix
-- ROC-AUC
-- Average Precision
+The selected Random Forest model was evaluated on a held-out test dataset containing 56,962 transactions, including 98 fraudulent transactions.
 
-**Why these metrics?**
+### Test Performance
 
-In fraud detection, accuracy alone can be misleading because legitimate transactions significantly outnumber fraudulent transactions.
+| Metric | Result |
+|---|---:|
+| Selected Model | Random Forest |
+| Average Precision (PR-AUC) | 0.8600 |
+| ROC-AUC | 0.9511 |
+| Fraud Precision | 0.6905 |
+| Fraud Recall | 0.8878 |
+| Fraud F1-score | 0.7768 |
+| Overall Accuracy | 0.9991 |
+| Decision Threshold | 0.0839 |
 
-Precision and recall provide additional insight into the model's ability to identify potentially fraudulent transactions.
+### Confusion Matrix
 
-The final model evaluation results are generated by the project's evaluation script.
+| Actual Class | Predicted Legitimate | Predicted Fraud |
+|---|---:|---:|
+| Legitimate | 56,825 | 39 |
+| Fraud | 11 | 87 |
 
-See the `reports/metrics/` directory for evaluation outputs when available.
+### Results Interpretation
 
-## 🖥️ Interactive Streamlit Dashboard
+- The model correctly identified 87 out of 98 fraudulent transactions.
+- It correctly classified 56,825 legitimate transactions.
+- It incorrectly flagged 39 legitimate transactions as fraudulent.
+- It failed to identify 11 fraudulent transactions.
 
-The project includes an interactive dashboard developed using Streamlit.
+The model achieved approximately 88.78% fraud recall, meaning it detected most fraudulent transactions in the held-out test dataset.
+
+**Important:** Overall accuracy can be misleading when working with highly imbalanced datasets. Precision, recall, F1-score and PR-AUC provide additional insight into fraud detection performance.
+
+These results are from an educational experiment and do not represent production banking performance.
+
+---
+
+## 🖥️ Streamlit Dashboard
+
+An interactive Streamlit application was developed to demonstrate the trained machine learning model.
 
 ### Dashboard Overview
 
-The dashboard displays the selected machine learning model and its decision threshold.
-
 ![Dashboard Overview](dashboard_overview.png)
 
-### Batch Transaction Prediction
-
-Users can upload a CSV file containing compatible transaction features. The application generates fraud probabilities and prediction labels for each transaction.
+### Batch Prediction Results
 
 ![Batch Predictions](batch_predictions.png)
 
 ### Dashboard Features
 
-**Single Transaction Prediction**
-- Enter transaction amount and time.
-- Enter anonymised V1–V28 feature values.
-- Generate an estimated fraud probability.
-- Display the model's classification result.
+- Interactive dashboard interface.
+- Individual transaction prediction.
+- Batch CSV file upload.
+- Fraud probability estimation.
+- Predicted transaction classification.
+- Prediction summary.
+- Downloadable prediction results.
 
-**Batch CSV Prediction**
-- Upload a CSV containing the required transaction features.
-- Generate predictions for multiple transactions.
-- View fraud probabilities and prediction labels.
-- View a summary of predicted legitimate and potentially fraudulent transactions.
-- Download prediction results as a CSV file.
+---
 
 ## 📁 Project Structure
 
 ```text
 financial-fraud-detection/
 │
+├── app.py
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── sample_transaction.py
+├── sample_transactions.csv
+│
 ├── src/
 │   ├── __init__.py
 │   ├── data_loader.py
-│   ├── eda.py
-│   ├── evaluate.py
-│   ├── predict.py
 │   ├── preprocessing.py
-│   └── train.py
+│   ├── eda.py
+│   ├── train.py
+│   ├── evaluate.py
+│   └── predict.py
 │
 ├── data/
 │   └── raw/
@@ -183,125 +203,123 @@ financial-fraud-detection/
 │
 ├── models/
 │
-├── reports/
-│   ├── figures/
-│   └── metrics/
-│
-├── app.py
-├── sample_transaction.py
-├── sample_transactions.csv
-├── requirements.txt
-├── .gitignore
-└── README.md
+└── reports/
+    ├── figures/
+    └── metrics/
 ```
 
-Generated model files, the original dataset, and local virtual environment files are excluded from version control.
+**Note:** Dataset files and trained model artefacts are excluded from the public repository.
+
+---
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/MahroseSiddiqui/financial-fraud-detection.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project Directory
 
 ```bash
 cd financial-fraud-detection
 ```
 
-### 3. Create a virtual environment
+### 3. Create a Virtual Environment
 
-Windows:
-
-```powershell
+```bash
 python -m venv .venv
 ```
 
-### 4. Activate the virtual environment
+### 4. Activate the Virtual Environment
+
+For Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 5. Install dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Download the dataset
+### 6. Download the Dataset
 
-Download `creditcard.csv` from Kaggle and place it inside:
+Download the Credit Card Fraud Detection dataset from Kaggle:
+
+https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+
+Place the downloaded `creditcard.csv` file inside:
 
 ```text
 data/raw/creditcard.csv
 ```
 
-The dataset is not included in this repository.
-
-### 7. Run exploratory data analysis
+### 7. Run Exploratory Data Analysis
 
 ```bash
 python -m src.eda
 ```
 
-### 8. Train the machine learning models
+### 8. Train the Machine Learning Model
 
 ```bash
 python -m src.train
 ```
 
-### 9. Evaluate the trained model
+### 9. Evaluate the Model
 
 ```bash
 python -m src.evaluate
 ```
 
-### 10. Launch the Streamlit dashboard
+### 10. Launch the Streamlit Dashboard
 
 ```bash
 python -m streamlit run app.py
 ```
 
-The dashboard will open in your browser.
+The dashboard will open in your web browser.
 
-**Note:** The trained model artifact must be generated before launching the dashboard.
+---
 
-## ⚠️ Limitations and Disclaimer
+## ⚠️ Limitations
 
-This project is developed strictly for educational and demonstration purposes.
+- The project uses a historical anonymised dataset.
+- The dataset may not represent current real-world fraud patterns.
+- The model has not been tested in a live banking environment.
+- Predictions are dependent on the quality and distribution of input data.
+- False positives and false negatives remain possible.
 
-- The dataset is historical and anonymised.
-- The V1–V28 features are PCA-transformed components and do not represent directly interpretable transaction attributes.
-- Model predictions are estimates and are not proof of fraudulent activity.
-- The model has not been designed, validated, or approved for real banking operations.
-- The dashboard does not authorise, block, or process payments.
-- It must not be used for real financial decisions.
+This project is intended for educational and portfolio demonstration purposes only. It is not a production banking control, does not authorise payments and must not be used to make real financial decisions.
+
+---
 
 ## 🚀 Future Improvements
 
-Potential future enhancements include:
+- Experiment with additional machine learning algorithms.
+- Explore hyperparameter optimisation.
+- Improve model interpretability using SHAP.
+- Add more interactive dashboard visualisations.
+- Explore model monitoring and data drift.
+- Investigate deployment options for a demonstration environment.
 
-- Additional machine learning model comparisons.
-- Improved dashboard visualisations.
-- More detailed model explainability.
-- Feature importance analysis.
-- Model monitoring and performance tracking.
-- Testing with additional transaction datasets.
-- Further investigation of false positives and false negatives.
+---
 
 ## 👩‍💻 Author
 
 **Mahrose Siddiqui**
 
-MSc Big Data Technologies | Computer Engineering
+MSc Big Data Technologies | University of East London
 
-Interested in Data Analytics, Machine Learning, Artificial Intelligence and Cloud Technologies.
+Interested in Data Analytics, Machine Learning, Cloud Technologies and Artificial Intelligence.
 
-[GitHub](https://github.com/MahroseSiddiqui)
+- **GitHub:** [MahroseSiddiqui](https://github.com/MahroseSiddiqui)
+- **Project Repository:** [Financial Fraud Detection](https://github.com/MahroseSiddiqui/financial-fraud-detection)
 
 ---
 
-⭐ If you find this project useful for learning, feel free to explore the repository.
+⭐ If you find this project interesting, feel free to explore the repository.
